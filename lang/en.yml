@@ -1,0 +1,64 @@
+en:
+  Clesson\ElementalEssentials\Common:
+    ID: ID
+    CREATED: Created
+    LAST_EDITED: 'Last edited'
+    OPEN_IMAGE: 'Open original image'
+    ORIGINAL_IMAGE: 'Original image'
+    OPEN_VIDEO: 'Play video in a modal'
+    VIDEO: Video
+    CLOSE: Close
+    PLAY: Play
+    PAUSE: Pause
+    DOWNLOAD_VIDEO: 'Download video'
+    DOWNLOAD_AUDIO: 'Download audio'
+    PLAY_ERROR: 'Playback could not start. Please use the video controls or download the file.'
+  Clesson\ElementalEssentials\Elements\TextMediaElement:
+    SINGULARNAME: Text/Media
+    PLURALNAME: 'Text/Media elements'
+    CLASS_DESCRIPTION: 'Rich text with an optional image, video or audio file.'
+    TYPE: Text/Media
+    MEDIA_HELP: 'Only the selected media type is displayed. Other selections are retained.'
+  Clesson\ElementalEssentials\Elements\ImageElement:
+    SINGULARNAME: Image
+    PLURALNAME: 'Image elements'
+    CLASS_DESCRIPTION: 'An image optionally opening its original in a modal.'
+    TYPE: Image
+    EMPTY: 'No image selected'
+  Clesson\ElementalEssentials\Elements\VideoElement:
+    SINGULARNAME: Video
+    PLURALNAME: 'Video elements'
+    CLASS_DESCRIPTION: 'A video with controls, decorative playback or a preview modal.'
+    TYPE: Video
+    EMPTY: 'No video selected'
+    MODE_HELP: 'Modal requires a preview image. Decorative video is muted, loops and respects reduced motion.'
+  Clesson\ElementalEssentials\Constants\ElementFields:
+    BODY: Text
+    MEDIA_TYPE: 'Media type'
+    MEDIA_POSITION: 'Media position'
+    IMAGE: Image
+    VIDEO: Video
+    AUDIO: Audio
+    POSTER: 'Preview image'
+    ALT_TEXT: 'Image alternative text'
+    OPEN_IN_MODAL: 'Open original image in a modal'
+    VIDEO_MODE: 'Video presentation'
+  Clesson\ElementalEssentials\Constants\MediaType:
+    NONE: 'Text only'
+    IMAGE: Image
+    VIDEO: Video
+    AUDIO: Audio
+  Clesson\ElementalEssentials\Constants\MediaPosition:
+    LEFT: Left
+    RIGHT: Right
+    TOP: Above
+    BOTTOM: Below
+  Clesson\ElementalEssentials\Constants\VideoMode:
+    CONTROLS: 'Inline with controls'
+    DECORATIVE: 'Decorative (muted and looping)'
+    MODAL: 'Preview image with video modal'
+  Clesson\ElementalEssentials\Helpers\MediaHelper:
+    FORMATS: 'Allowed formats: {formats}. Browser playback also depends on the codec.'
+    ALT_HELP: 'Describe meaningful images. Leave empty only for decorative images.'
+    INVALID_CHOICE: 'Please select a valid option.'
+    INVALID_ASSET: 'Select an existing, supported media file.'

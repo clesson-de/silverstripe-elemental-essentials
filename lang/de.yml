@@ -1,0 +1,64 @@
+de:
+  Clesson\ElementalEssentials\Common:
+    ID: ID
+    CREATED: Erstellt
+    LAST_EDITED: 'Zuletzt bearbeitet'
+    OPEN_IMAGE: 'Originalbild öffnen'
+    ORIGINAL_IMAGE: Originalbild
+    OPEN_VIDEO: 'Video in einem Modal abspielen'
+    VIDEO: Video
+    CLOSE: Schließen
+    PLAY: Abspielen
+    PAUSE: Pausieren
+    DOWNLOAD_VIDEO: 'Video herunterladen'
+    DOWNLOAD_AUDIO: 'Audiodatei herunterladen'
+    PLAY_ERROR: 'Die Wiedergabe konnte nicht starten. Bitte die Videosteuerung verwenden oder die Datei herunterladen.'
+  Clesson\ElementalEssentials\Elements\TextMediaElement:
+    SINGULARNAME: Text/Medien
+    PLURALNAME: Text/Medien-Elemente
+    CLASS_DESCRIPTION: 'Formatierter Text mit optionalem Bild, Video oder Audio.'
+    TYPE: Text/Medien
+    MEDIA_HELP: 'Nur der gewählte Medientyp wird angezeigt. Andere Auswahlen bleiben erhalten.'
+  Clesson\ElementalEssentials\Elements\ImageElement:
+    SINGULARNAME: Bild
+    PLURALNAME: Bildelemente
+    CLASS_DESCRIPTION: 'Ein Bild, das optional sein Original in einem Modal öffnet.'
+    TYPE: Bild
+    EMPTY: 'Kein Bild ausgewählt'
+  Clesson\ElementalEssentials\Elements\VideoElement:
+    SINGULARNAME: Video
+    PLURALNAME: Videoelemente
+    CLASS_DESCRIPTION: 'Ein Video mit Steuerung, dekorativer Wiedergabe oder Vorschaubild-Modal.'
+    TYPE: Video
+    EMPTY: 'Kein Video ausgewählt'
+    MODE_HELP: 'Das Modal benötigt ein Vorschaubild. Dekorative Videos sind stumm, wiederholen sich und berücksichtigen reduzierte Bewegung.'
+  Clesson\ElementalEssentials\Constants\ElementFields:
+    BODY: Text
+    MEDIA_TYPE: Medientyp
+    MEDIA_POSITION: Medienposition
+    IMAGE: Bild
+    VIDEO: Video
+    AUDIO: Audio
+    POSTER: Vorschaubild
+    ALT_TEXT: 'Alternativtext des Bildes'
+    OPEN_IN_MODAL: 'Originalbild in einem Modal öffnen'
+    VIDEO_MODE: Videodarstellung
+  Clesson\ElementalEssentials\Constants\MediaType:
+    NONE: 'Nur Text'
+    IMAGE: Bild
+    VIDEO: Video
+    AUDIO: Audio
+  Clesson\ElementalEssentials\Constants\MediaPosition:
+    LEFT: Links
+    RIGHT: Rechts
+    TOP: Oben
+    BOTTOM: Unten
+  Clesson\ElementalEssentials\Constants\VideoMode:
+    CONTROLS: 'Inline mit Steuerung'
+    DECORATIVE: 'Dekorativ (stumm und wiederholend)'
+    MODAL: 'Vorschaubild mit Video-Modal'
+  Clesson\ElementalEssentials\Helpers\MediaHelper:
+    FORMATS: 'Erlaubte Formate: {formats}. Die Browser-Wiedergabe hängt auch vom Codec ab.'
+    ALT_HELP: 'Inhaltlich relevante Bilder beschreiben. Nur bei dekorativen Bildern leer lassen.'
+    INVALID_CHOICE: 'Bitte eine gültige Option auswählen.'
+    INVALID_ASSET: 'Eine vorhandene, unterstützte Mediendatei auswählen.'

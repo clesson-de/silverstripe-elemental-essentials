@@ -1,0 +1,20 @@
+{
+  "name": "silverstripe-elemental-essentials",
+  "private": true,
+  "scripts": {
+    "build:js": "rollup -c",
+    "build:css": "sass client/frontend/src/scss/main.scss client/frontend/dist/bundle.css --no-source-map --style=compressed",
+    "build": "npm run build:js && npm run build:css",
+    "watch:js": "rollup -c --watch",
+    "watch:css": "sass --watch client/frontend/src/scss/main.scss client/frontend/dist/bundle.css --no-source-map",
+    "test": "node --test tests/frontend.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0",
+    "rollup": "^4.0.0",
+    "sass": "^1.0.0"
+  }
+}
