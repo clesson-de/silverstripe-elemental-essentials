@@ -65,7 +65,7 @@ templates/Clesson/ElementalEssentials/Elements/
 templates/Clesson/ElementalEssentials/Includes/
 ```
 
-Override these templates in your theme to customise markup or image sizing. Normal images and posters use `ScaleMaxWidth(1600)`; the image modal uses the original asset. Keep `data-ee-*` attributes, dialog IDs, labels and controls when using the shipped JavaScript. The surrounding Elemental holder is unchanged.
+Override these templates in your theme to customise markup or image sizing. Normal images and posters use `ScaleMaxWidth(1600)`; the image modal uses the original asset. Keep `data-ee-*` attributes, dialog IDs, labels and controls when using the shipped JavaScript. The surrounding Elemental holder is unchanged. If you replace an element template completely, preserve or repeat the CSS and JavaScript `<% require %>` directives from the original template so that its assets still load.
 
 CSS is scoped to `.ee` and uses:
 
@@ -91,7 +91,7 @@ npm ci
 npm run build
 ```
 
-Rollup produces `client/frontend/dist/bundle.js`; Sass produces `client/frontend/dist/bundle.css`. Filenames are stable and referenced using Silverstripe `Requirements`. Run `composer vendor-expose` in the consuming application after rebuilding if exposed assets are not symlinked.
+Rollup produces `client/frontend/dist/bundle.js`; Sass produces `client/frontend/dist/bundle.css`. Filenames are stable and referenced with `<% require css(...) %>` and `<% require javascript(...) %>` directly in the three Element templates. Run `composer vendor-expose` in the consuming application after rebuilding if exposed assets are not symlinked.
 
 Use `npm run build:js` or `npm run build:css` separately. During development, run `npm run watch:js` and `npm run watch:css` in separate terminals.
 
