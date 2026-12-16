@@ -8,3 +8,8 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Installation and build output
+/composer.lock
+/public/
+.env
