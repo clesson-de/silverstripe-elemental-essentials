@@ -9,6 +9,8 @@ Essential content blocks for **Silverstripe 6** and **Elemental 6**:
 
 The module uses Silverstripe-managed files, responsive scoped CSS and native HTML dialogs. It does not require Bootstrap, jQuery or external media providers.
 
+CMS labels and frontend texts are available in English, German, French, Italian, Dutch and Spanish.
+
 ## Installation
 
 ```bash
