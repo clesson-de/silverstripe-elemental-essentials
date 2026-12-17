@@ -42,6 +42,7 @@ nl:
     INCLUDE_SOURCE_PAGE_HELP: 'Alleen voor zusterpagina''s. De pagina waarop het element staat, wordt in de lijst altijd gemarkeerd.'
     PAGE_TYPES_HELP: 'Leeg laten om pagina''s van elk type te tonen.'
     MAX_ITEMS_HELP: '0 toont alle pagina''s.'
+    SKIP_ITEMS_HELP: 'Zet een lijst voort die over meerdere elementen is verdeeld, bijv. 3 begint bij de vierde pagina. Gebruik in elk deel dezelfde filters en sortering; willekeurige volgorde werkt hier niet.'
     SORT_DIRECTION_HELP: 'Genegeerd bij willekeurige volgorde.'
     SHOW_IMAGE_HELP: 'Alleen voor pagina''s met een voorbeeldafbeelding. Niet gebruikt door het thema met compacte links.'
   Clesson\ElementalEssentials\Constants\ElementFields:
@@ -59,6 +60,7 @@ nl:
     PAGE_TYPES: 'Paginatypen'
     ONLY_IN_MENUS: 'Alleen pagina''s die in menu''s staan'
     MAX_ITEMS: 'Maximaal aantal pagina''s'
+    SKIP_ITEMS: 'Eerste pagina''s overslaan'
     SORT_FIELD: 'Sorteren op'
     SORT_DIRECTION: 'Sorteerrichting'
     SOURCE_MODE: 'Startpagina'

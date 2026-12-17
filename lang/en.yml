@@ -42,6 +42,7 @@ en:
     INCLUDE_SOURCE_PAGE_HELP: 'Only for sibling pages. The page the element is placed on is always marked in the list.'
     PAGE_TYPES_HELP: 'Leave empty to list pages of every type.'
     MAX_ITEMS_HELP: '0 lists all pages.'
+    SKIP_ITEMS_HELP: 'Continues a list split across several elements, e.g. 3 starts with the fourth page. Use the same filters and sort order in every part; random order does not work here.'
     SORT_DIRECTION_HELP: 'Ignored for random order.'
     SHOW_IMAGE_HELP: 'Only for pages with a preview image. Not used by the compact link theme.'
   Clesson\ElementalEssentials\Constants\ElementFields:
@@ -59,6 +60,7 @@ en:
     PAGE_TYPES: 'Page types'
     ONLY_IN_MENUS: 'Only pages shown in menus'
     MAX_ITEMS: 'Maximum number of pages'
+    SKIP_ITEMS: 'Skip the first pages'
     SORT_FIELD: 'Sort by'
     SORT_DIRECTION: 'Sort direction'
     SOURCE_MODE: 'Starting page'

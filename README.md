@@ -43,7 +43,7 @@ Add an element through the usual Elemental block picker. The initial empty block
 | Text/Media | Text; matching file if a media type is selected | Text only by default; media position defaults to right. Video/audio use native controls. |
 | Image | Image | Alternative text; original-image modal disabled by default. |
 | Video | Video; preview image additionally required for modal mode | Native controls by default; decorative or modal presentation. Preview images are optional for inline modes. |
-| Page list | A page from the site tree when "Selected page" is the starting page | Starting page current or selected; child or sibling pages; include the starting page (siblings only); page types, menu pages only, maximum number; sort by site tree order, title, creation date, last change or random, ascending or descending; theme list, cards or compact links; summary and preview image on or off. |
+| Page list | A page from the site tree when "Selected page" is the starting page | Starting page current or selected; child or sibling pages; include the starting page (siblings only); page types, menu pages only, maximum number, skip the first pages; sort by site tree order, title, creation date, last change or random, ascending or descending; theme list, cards or compact links; summary and preview image on or off. |
 
 Text/Media shows all media selectors for compatibility with Elemental inline editing. Only the selected kind is displayed; other selections remain stored. Attached files are owned for publication, including retained selections. Remove unused selections when they should not be published.
 
@@ -60,6 +60,8 @@ Closing a video modal pauses and resets playback. Playback failures are announce
 The element starts from the page it is placed on or from a page selected in the site tree, and lists that page's direct children or its siblings (pages with the same parent; for a top-level page the other top-level pages). The starting page itself is not a sibling unless "Include the starting page" is set. Lists use the current stage and only contain pages the visitor may view.
 
 By default it lists the child pages of the current page shown in menus, in site tree order, as a list with summaries. The summary is the page's meta description or, if empty, the first 30 words of its content. The page the element is placed on is marked with `aria-current="page"` and the class `ee__page--current` wherever it appears. An empty list, or a selected page that no longer exists, renders only the optional title. The selected page is referenced only: it is not published with the element.
+
+To split one list across several elements, give every part the same source, filters and sort order and set "Skip the first pages" to the number of pages the earlier parts show (e.g. part 1: maximum 3; part 2: skip 3). Skipping counts only pages the visitor may view. Random order cannot be split.
 
 ## Permissions and publication
 

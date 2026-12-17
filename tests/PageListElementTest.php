@@ -83,6 +83,22 @@ class PageListElementTest extends SapphireTest
         self::assertCount(1, $element->getItems());
     }
 
+    /** Skipped pages continue a list split across elements, with or without a limit. */
+    public function testSkipItems(): void
+    {
+        $element = $this->element();
+        $element->OnlyInMenus = false;
+        self::assertSame(0, (int) $element->SkipItems);
+        $element->MaxItems = 1;
+        $element->SkipItems = 1;
+        self::assertSame(['Beta'], $this->titles($element));
+        $element->MaxItems = 0;
+        $element->SkipItems = 2;
+        self::assertSame(['Alpha'], $this->titles($element));
+        $element->SkipItems = 5;
+        self::assertSame([], $this->titles($element));
+    }
+
     /** Siblings exclude the starting page unless it is included, which is then marked as current. */
     public function testSiblingsOfCurrentPage(): void
     {
@@ -123,7 +139,7 @@ class PageListElementTest extends SapphireTest
         self::assertSame(['Other'], $this->titles($element));
     }
 
-    /** Unknown choices, a missing selected page and out-of-range limits are rejected. */
+    /** Unknown choices, a missing selected page and out-of-range counts are rejected. */
     public function testValidation(): void
     {
         $element = $this->element();
@@ -136,12 +152,14 @@ class PageListElementTest extends SapphireTest
         self::assertFalse($element->validate()->isValid());
         $element->SourcePageID = $this->pages['Parent']->ID;
         self::assertTrue($element->validate()->isValid());
-        foreach ([-1, 101] as $maxItems) {
-            $element->MaxItems = $maxItems;
-            self::assertFalse($element->validate()->isValid());
+        foreach (['MaxItems', 'SkipItems'] as $field) {
+            foreach ([-1, 101] as $value) {
+                $element->$field = $value;
+                self::assertFalse($element->validate()->isValid(), $field . ' ' . $value);
+            }
+            $element->$field = 100;
+            self::assertTrue($element->validate()->isValid(), $field);
         }
-        $element->MaxItems = 100;
-        self::assertTrue($element->validate()->isValid());
     }
 
     /** Every theme renders the visible pages with its own markup. */

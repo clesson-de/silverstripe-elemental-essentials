@@ -40,6 +40,8 @@ final class ElementFields
     public const ONLY_IN_MENUS = 'OnlyInMenus';
     /** Maximum number of listed pages, 0 for all. */
     public const MAX_ITEMS = 'MaxItems';
+    /** Number of leading pages to skip in a page list. */
+    public const SKIP_ITEMS = 'SkipItems';
     /** Sort criterion of a page list. */
     public const SORT_FIELD = 'SortField';
     /** Sort direction of a page list. */
@@ -62,7 +64,7 @@ final class ElementFields
     public const MAIN_TAB = 'Root.Main';
     /** Maximum inline image width, overridable in templates. */
     public const IMAGE_WIDTH = 1600;
-    /** Upper bound for the number of listed pages. */
+    /** Upper bound for the number of listed and of skipped pages. */
     public const MAX_ITEMS_LIMIT = 100;
 
     /** Return translated field labels. */
@@ -83,6 +85,7 @@ final class ElementFields
             self::PAGE_TYPES => _t(__CLASS__ . '.PAGE_TYPES', 'Page types'),
             self::ONLY_IN_MENUS => _t(__CLASS__ . '.ONLY_IN_MENUS', 'Only pages shown in menus'),
             self::MAX_ITEMS => _t(__CLASS__ . '.MAX_ITEMS', 'Maximum number of pages'),
+            self::SKIP_ITEMS => _t(__CLASS__ . '.SKIP_ITEMS', 'Skip the first pages'),
             self::SORT_FIELD => _t(__CLASS__ . '.SORT_FIELD', 'Sort by'),
             self::SORT_DIRECTION => _t(__CLASS__ . '.SORT_DIRECTION', 'Sort direction'),
             self::SOURCE_MODE => _t(__CLASS__ . '.SOURCE_MODE', 'Starting page'),

@@ -43,6 +43,7 @@ use SilverStripe\ORM\FieldType\DBHTMLText;
  * @property string $PageTypes
  * @property bool $OnlyInMenus
  * @property int $MaxItems
+ * @property int $SkipItems
  * @property string $SortField
  * @property string $SortDirection
  * @property bool $ShowSummary
@@ -78,6 +79,7 @@ class PageListElement extends BaseElement
         ElementFields::PAGE_TYPES => 'Text',
         ElementFields::ONLY_IN_MENUS => 'Boolean',
         ElementFields::MAX_ITEMS => 'Int',
+        ElementFields::SKIP_ITEMS => 'Int',
         ElementFields::SORT_FIELD => 'Varchar(10)',
         ElementFields::SORT_DIRECTION => 'Varchar(4)',
         ElementFields::SHOW_SUMMARY => 'Boolean',
@@ -111,6 +113,7 @@ class PageListElement extends BaseElement
         $this->ListTheme = ListTheme::LIST;
         $this->OnlyInMenus = true;
         $this->MaxItems = 0;
+        $this->SkipItems = 0;
         $this->SortField = PageSort::MENU;
         $this->SortDirection = SortDirection::ASC;
         $this->ShowSummary = true;
@@ -125,13 +128,14 @@ class PageListElement extends BaseElement
         $fields->addFieldsToTab(ElementFields::MAIN_TAB, [
             ...$this->sourceFields(),
             ...$this->filterFields(),
+            ...$this->countFields(),
             ...$this->sortFields(),
             ...$this->presentationFields(),
         ]);
         return $fields;
     }
 
-    /** Reject unknown choices, a missing selected page and out-of-range limits. */
+    /** Reject unknown choices, a missing selected page and out-of-range counts. */
     protected function validateContent(ValidationResult $result, bool $required): void
     {
         MediaHelper::choice($result, ElementFields::SOURCE_MODE, (string) $this->SourceMode, PageSource::options());
@@ -140,7 +144,8 @@ class PageListElement extends BaseElement
         MediaHelper::choice($result, ElementFields::SORT_FIELD, (string) $this->SortField, PageSort::options());
         MediaHelper::choice($result, ElementFields::SORT_DIRECTION, (string) $this->SortDirection, SortDirection::options());
         $this->validateSourcePage($result);
-        $this->validateMaxItems($result);
+        $this->validateRange($result, ElementFields::MAX_ITEMS);
+        $this->validateRange($result, ElementFields::SKIP_ITEMS);
     }
 
     /** The element has no required content; every state is validated. */
@@ -178,7 +183,7 @@ class PageListElement extends BaseElement
             return ArrayList::create();
         }
         $sorted = PageListHelper::sort($this->getRelatedPages($source), (string) $this->SortField, $this->getSortDirectionValue());
-        $pages = PageListHelper::viewable($sorted, max(0, (int) $this->MaxItems));
+        $pages = PageListHelper::viewable($sorted, max(0, (int) $this->MaxItems), max(0, (int) $this->SkipItems));
         $relations = $this->ShowImage ? (array) $this->config()->get('image_relations') : [];
         $current = $this->getPage();
         return PageListHelper::items($pages, $relations, $current instanceof SiteTree ? (int) $current->ID : 0);
@@ -244,14 +249,14 @@ class PageListElement extends BaseElement
         ));
     }
 
-    /** Keep the limit between 0 (all pages) and the upper bound. */
-    private function validateMaxItems(ValidationResult $result): void
+    /** Keep a count field (limit or skipped pages) between 0 and the upper bound. */
+    private function validateRange(ValidationResult $result, string $field): void
     {
-        $maxItems = (int) $this->MaxItems;
-        if ($maxItems >= 0 && $maxItems <= ElementFields::MAX_ITEMS_LIMIT) {
+        $value = (int) $this->getField($field);
+        if ($value >= 0 && $value <= ElementFields::MAX_ITEMS_LIMIT) {
             return;
         }
-        $result->addFieldError(ElementFields::MAX_ITEMS, _t(
+        $result->addFieldError($field, _t(
             __CLASS__ . '.MAX_ITEMS_RANGE',
             'Enter a number between 0 and {max}.',
             ['max' => ElementFields::MAX_ITEMS_LIMIT]
@@ -288,7 +293,7 @@ class PageListElement extends BaseElement
         return [$sourceModeField, $sourcePageField, $pageRelationField, $includeSourcePageField];
     }
 
-    /** Build the page type, menu and limit filter fields. */
+    /** Build the page type and menu filter fields. */
     private function filterFields(): array
     {
         /** @var ListboxField $pageTypesField */
@@ -296,11 +301,21 @@ class PageListElement extends BaseElement
         $pageTypesField->setDescription(_t(__CLASS__ . '.PAGE_TYPES_HELP', 'Leave empty to list pages of every type.'));
         /** @var CheckboxField $onlyInMenusField */
         $onlyInMenusField = CheckboxField::create(ElementFields::ONLY_IN_MENUS, $this->fieldLabel(ElementFields::ONLY_IN_MENUS));
+        return [$pageTypesField, $onlyInMenusField];
+    }
+
+    /** Build the limit and skipped pages fields. */
+    private function countFields(): array
+    {
         /** @var NumericField $maxItemsField */
         $maxItemsField = NumericField::create(ElementFields::MAX_ITEMS, $this->fieldLabel(ElementFields::MAX_ITEMS));
         $maxItemsField->setHTML5(true)->setScale(0);
         $maxItemsField->setDescription(_t(__CLASS__ . '.MAX_ITEMS_HELP', '0 lists all pages.'));
-        return [$pageTypesField, $onlyInMenusField, $maxItemsField];
+        /** @var NumericField $skipItemsField */
+        $skipItemsField = NumericField::create(ElementFields::SKIP_ITEMS, $this->fieldLabel(ElementFields::SKIP_ITEMS));
+        $skipItemsField->setHTML5(true)->setScale(0);
+        $skipItemsField->setDescription(_t(__CLASS__ . '.SKIP_ITEMS_HELP', 'Continues a list split across several elements, e.g. 3 starts with the fourth page. Use the same filters and sort order in every part; random order does not work here.'));
+        return [$maxItemsField, $skipItemsField];
     }
 
     /** Build the sort criterion and direction fields. */

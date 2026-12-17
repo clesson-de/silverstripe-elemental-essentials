@@ -42,6 +42,7 @@ it:
     INCLUDE_SOURCE_PAGE_HELP: 'Solo per le pagine sorelle. La pagina su cui si trova l''elemento è sempre evidenziata nell''elenco.'
     PAGE_TYPES_HELP: 'Lasciare vuoto per elencare pagine di ogni tipo.'
     MAX_ITEMS_HELP: '0 elenca tutte le pagine.'
+    SKIP_ITEMS_HELP: 'Continua un elenco suddiviso su più elementi, ad es. 3 inizia dalla quarta pagina. Usi gli stessi filtri e lo stesso ordinamento in ogni parte; l''ordine casuale qui non funziona.'
     SORT_DIRECTION_HELP: 'Ignorato per l''ordine casuale.'
     SHOW_IMAGE_HELP: 'Solo per pagine con un''immagine di anteprima. Non usato dal tema a link compatti.'
   Clesson\ElementalEssentials\Constants\ElementFields:
@@ -59,6 +60,7 @@ it:
     PAGE_TYPES: 'Tipi di pagina'
     ONLY_IN_MENUS: 'Solo pagine mostrate nei menu'
     MAX_ITEMS: 'Numero massimo di pagine'
+    SKIP_ITEMS: 'Salta le prime pagine'
     SORT_FIELD: 'Ordina per'
     SORT_DIRECTION: 'Direzione di ordinamento'
     SOURCE_MODE: 'Pagina di partenza'

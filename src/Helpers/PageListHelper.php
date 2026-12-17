@@ -81,17 +81,21 @@ final class PageListHelper
     }
 
     /**
-     * Keep viewable pages only and limit the result, 0 meaning unlimited.
+     * Keep viewable pages only, skip the first ones and limit the result, 0 meaning unlimited.
      *
-     * Permissions are checked before limiting so that hidden pages do not reduce the count.
+     * Permissions are checked before skipping and limiting so that hidden pages do not shift the list.
      */
-    public static function viewable(DataList $pages, int $maxItems): ArrayList
+    public static function viewable(DataList $pages, int $maxItems, int $skipItems = 0): ArrayList
     {
         $viewable = ArrayList::create();
         foreach ($pages as $page) {
-            if ($page->canView()) {
-                $viewable->push($page);
+            if (!$page->canView()) {
+                continue;
             }
+            if ($skipItems-- > 0) {
+                continue;
+            }
+            $viewable->push($page);
             if ($maxItems > 0 && $viewable->count() >= $maxItems) {
                 break;
             }

@@ -42,6 +42,7 @@ fr:
     INCLUDE_SOURCE_PAGE_HELP: 'Uniquement pour les pages sœurs. La page sur laquelle se trouve l''élément est toujours mise en évidence dans la liste.'
     PAGE_TYPES_HELP: 'Laisser vide pour lister les pages de tous les types.'
     MAX_ITEMS_HELP: '0 liste toutes les pages.'
+    SKIP_ITEMS_HELP: 'Poursuit une liste répartie sur plusieurs éléments, p. ex. 3 commence par la quatrième page. Utilisez les mêmes filtres et le même tri dans chaque partie ; l''ordre aléatoire ne fonctionne pas ici.'
     SORT_DIRECTION_HELP: 'Ignoré pour l''ordre aléatoire.'
     SHOW_IMAGE_HELP: 'Uniquement pour les pages ayant une image d''aperçu. Non utilisé par le thème de liens compacts.'
   Clesson\ElementalEssentials\Constants\ElementFields:
@@ -59,6 +60,7 @@ fr:
     PAGE_TYPES: 'Types de page'
     ONLY_IN_MENUS: 'Uniquement les pages affichées dans les menus'
     MAX_ITEMS: 'Nombre maximal de pages'
+    SKIP_ITEMS: 'Ignorer les premières pages'
     SORT_FIELD: 'Trier par'
     SORT_DIRECTION: 'Ordre de tri'
     SOURCE_MODE: 'Page de départ'
