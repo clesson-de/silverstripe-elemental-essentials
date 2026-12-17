@@ -15,8 +15,18 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^11",
-        "silverstripe/sqlite3": "^4"
+        "silverstripe/sqlite3": "^4",
+        "clesson-de/silverstripe-json-ld": "^0.1"
     },
+    "suggest": {
+        "clesson-de/silverstripe-json-ld": "Adds schema.org JSON-LD (ImageObject, VideoObject, AudioObject, ItemList) for the elements."
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/clesson-de/silverstripe-json-ld"
+        }
+    ],
     "autoload": {
         "psr-4": {
             "Clesson\\ElementalEssentials\\": "src/"

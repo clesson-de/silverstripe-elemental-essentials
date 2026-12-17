@@ -1,0 +1,17 @@
+---
+Name: elemental-essentials-json-ld
+Only:
+  classexists: Clesson\JsonLd\Models\JsonLdContext
+---
+Clesson\ElementalEssentials\Elements\ImageElement:
+  extensions:
+    - Clesson\ElementalEssentials\Extensions\ImageElementJsonLdExtension
+Clesson\ElementalEssentials\Elements\VideoElement:
+  extensions:
+    - Clesson\ElementalEssentials\Extensions\VideoElementJsonLdExtension
+Clesson\ElementalEssentials\Elements\TextMediaElement:
+  extensions:
+    - Clesson\ElementalEssentials\Extensions\TextMediaElementJsonLdExtension
+Clesson\ElementalEssentials\Elements\PageListElement:
+  extensions:
+    - Clesson\ElementalEssentials\Extensions\PageListElementJsonLdExtension

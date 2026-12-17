@@ -121,6 +121,19 @@ Cards scale with `--ee-card-min-width`, `--ee-card-border`, `--ee-card-radius` a
 
 Subclass elements or use normal Silverstripe extensions to customise fields, permissions and templates. Do not bypass content validation when publishing. The shared lifecycle is a trait, not an additional selectable block.
 
+### Structured data (JSON-LD)
+
+If [clesson-de/silverstripe-json-ld](https://github.com/clesson-de/silverstripe-json-ld) is installed, the elements add schema.org nodes to the JSON-LD block of the page. Nothing else needs to be configured. Without that module the extensions are not registered.
+
+| Element | Node |
+|---|---|
+| Image | `ImageObject` (title, alternative text, URL, size, format) |
+| Video | `VideoObject` (title or file title, URL, poster as `thumbnailUrl`, `uploadDate`); decorative videos are skipped |
+| Text/Media | `ImageObject`, `VideoObject` or `AudioObject` for the selected medium; text without medium adds nothing |
+| Page list | `ItemList` with one `ListItem` (position, name, URL, preview image) per listed page |
+
+Each node has the `@id` `<page URL>#element-<ID>`. To change or remove a node, add an extension with `updateJsonLd(array &$nodes, JsonLdContext $context)` to the element class; it runs after the module's own extension.
+
 ### Frontend build
 
 Node.js 22 is specified in `.nvmrc`. From the module directory:
@@ -137,7 +150,7 @@ Use `npm run build:js` or `npm run build:css` separately. During development, ru
 
 ### Tests
 
-Standalone in the module directory (in-memory SQLite):
+Standalone in the module directory (in-memory SQLite, JSON-LD module as dev dependency):
 
 ```bash
 composer install
