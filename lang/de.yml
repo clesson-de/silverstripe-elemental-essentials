@@ -32,6 +32,18 @@ de:
     TYPE: Video
     EMPTY: 'Kein Video ausgewählt'
     MODE_HELP: 'Das Modal benötigt ein Vorschaubild. Dekorative Videos sind stumm, wiederholen sich und berücksichtigen reduzierte Bewegung.'
+  Clesson\ElementalEssentials\Elements\PageListElement:
+    SINGULARNAME: Seitenliste
+    PLURALNAME: Seitenlisten
+    CLASS_DESCRIPTION: 'Listet die Unter- oder Schwesterseiten der aktuellen oder einer gewählten Seite auf.'
+    TYPE: Seitenliste
+    MAX_ITEMS_RANGE: 'Bitte eine Zahl zwischen 0 und {max} eingeben.'
+    SOURCE_PAGE_HELP: 'Wird nur verwendet, wenn als Ausgangsseite „Gewählte Seite“ eingestellt ist.'
+    INCLUDE_SOURCE_PAGE_HELP: 'Nur für Schwesterseiten. Die Seite, auf der das Element liegt, wird in der Liste immer hervorgehoben.'
+    PAGE_TYPES_HELP: 'Leer lassen, um Seiten aller Typen aufzulisten.'
+    MAX_ITEMS_HELP: '0 listet alle Seiten auf.'
+    SORT_DIRECTION_HELP: 'Wird bei zufälliger Reihenfolge ignoriert.'
+    SHOW_IMAGE_HELP: 'Nur für Seiten mit Vorschaubild. Die kompakte Linkliste zeigt keine Bilder.'
   Clesson\ElementalEssentials\Constants\ElementFields:
     BODY: Text
     MEDIA_TYPE: Medientyp
@@ -43,6 +55,18 @@ de:
     ALT_TEXT: 'Alternativtext des Bildes'
     OPEN_IN_MODAL: 'Originalbild in einem Modal öffnen'
     VIDEO_MODE: Videodarstellung
+    LIST_THEME: Darstellung
+    PAGE_TYPES: Seitentypen
+    ONLY_IN_MENUS: 'Nur Seiten, die in Menüs angezeigt werden'
+    MAX_ITEMS: 'Maximale Anzahl Seiten'
+    SORT_FIELD: 'Sortieren nach'
+    SORT_DIRECTION: Sortierrichtung
+    SOURCE_MODE: Ausgangsseite
+    SOURCE_PAGE: 'Gewählte Seite'
+    PAGE_RELATION: Auflisten
+    INCLUDE_SOURCE_PAGE: 'Ausgangsseite einschließen'
+    SHOW_SUMMARY: 'Zusammenfassung anzeigen'
+    SHOW_IMAGE: 'Vorschaubild anzeigen'
   Clesson\ElementalEssentials\Constants\MediaType:
     NONE: 'Nur Text'
     IMAGE: Bild
@@ -57,6 +81,25 @@ de:
     CONTROLS: 'Inline mit Steuerung'
     DECORATIVE: 'Dekorativ (stumm und wiederholend)'
     MODAL: 'Vorschaubild mit Video-Modal'
+  Clesson\ElementalEssentials\Constants\PageSource:
+    CURRENT: 'Aktuelle Seite'
+    SELECTED: 'Gewählte Seite'
+  Clesson\ElementalEssentials\Constants\PageRelation:
+    CHILDREN: Unterseiten
+    SIBLINGS: Schwesterseiten
+  Clesson\ElementalEssentials\Constants\ListTheme:
+    LIST: Liste
+    CARDS: Karten
+    LINKS: 'Kompakte Links'
+  Clesson\ElementalEssentials\Constants\PageSort:
+    MENU: 'Reihenfolge im Seitenbaum'
+    TITLE: Titel
+    CREATED: Erstellungsdatum
+    EDITED: 'Letzte Änderung'
+    RANDOM: Zufällig
+  Clesson\ElementalEssentials\Constants\SortDirection:
+    ASC: Aufsteigend
+    DESC: Absteigend
   Clesson\ElementalEssentials\Helpers\MediaHelper:
     FORMATS: 'Erlaubte Formate: {formats}. Die Browser-Wiedergabe hängt auch vom Codec ab.'
     ALT_HELP: 'Inhaltlich relevante Bilder beschreiben. Nur bei dekorativen Bildern leer lassen.'

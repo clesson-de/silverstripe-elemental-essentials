@@ -5,6 +5,7 @@ Essential content blocks for **Silverstripe 6** and **Elemental 6**:
 - **Text/Media:** rich text, optionally accompanied by an image, video or audio file; media left, right, above or below.
 - **Image:** one image, optionally opening the original image in a modal.
 - **Video:** native controls, muted decorative playback, or a clickable preview opening a video modal.
+- **Page list:** lists the child or sibling pages of the current or a selected page, with filters, sort order and selectable themes.
 
 The module uses Silverstripe-managed files, responsive scoped CSS and native HTML dialogs. It does not require Bootstrap, jQuery or external media providers.
 
@@ -26,6 +27,7 @@ Page:
     - Clesson\ElementalEssentials\Elements\TextMediaElement
     - Clesson\ElementalEssentials\Elements\ImageElement
     - Clesson\ElementalEssentials\Elements\VideoElement
+    - Clesson\ElementalEssentials\Elements\PageListElement
 ```
 
 The compiled frontend files ship with the package and are loaded only when an Essentials element renders.
@@ -39,6 +41,7 @@ Add an element through the usual Elemental block picker. The initial empty block
 | Text/Media | Text; matching file if a media type is selected | Text only by default; media position defaults to right. Video/audio use native controls. |
 | Image | Image | Alternative text; original-image modal disabled by default. |
 | Video | Video; preview image additionally required for modal mode | Native controls by default; decorative or modal presentation. Preview images are optional for inline modes. |
+| Page list | A page from the site tree when "Selected page" is the starting page | Starting page current or selected; child or sibling pages; include the starting page (siblings only); page types, menu pages only, maximum number; sort by site tree order, title, creation date, last change or random, ascending or descending; theme list, cards or compact links; summary and preview image on or off. |
 
 Text/Media shows all media selectors for compatibility with Elemental inline editing. Only the selected kind is displayed; other selections remain stored. Attached files are owned for publication, including retained selections. Remove unused selections when they should not be published.
 
@@ -49,6 +52,12 @@ Use meaningful image alternative text; leave it empty only for decorative images
 Decorative videos are muted, loop and play inline. JavaScript starts playback only when reduced motion is not requested; an accessible Play/Pause button remains available. Enabling reduced motion while playing pauses the video. Without JavaScript, native controls remain available. Modal triggers fall back to direct media links without JavaScript or native dialog support.
 
 Closing a video modal pauses and resets playback. Playback failures are announced and native controls remain available.
+
+### Page list
+
+The element starts from the page it is placed on or from a page selected in the site tree, and lists that page's direct children or its siblings (pages with the same parent; for a top-level page the other top-level pages). The starting page itself is not a sibling unless "Include the starting page" is set. Lists use the current stage and only contain pages the visitor may view.
+
+By default it lists the child pages of the current page shown in menus, in site tree order, as a list with summaries. The summary is the page's meta description or, if empty, the first 30 words of its content. The page the element is placed on is marked with `aria-current="page"` and the class `ee__page--current` wherever it appears. An empty list, or a selected page that no longer exists, renders only the optional title. The selected page is referenced only: it is not published with the element.
 
 ## Permissions and publication
 
@@ -79,6 +88,35 @@ CSS is scoped to `.ee` and uses:
 
 The rich-text field uses its own `TextMediaElement_Body_EditorConfig`, cloned from the CMS editor. Media/embed toolbar buttons are removed so media is selected in the block's dedicated fields.
 
+### Page list themes and preview images
+
+Each theme renders an include template with `$Items`; each item provides `$Page`, `$Summary`, `$Image` and `$IsCurrent`, and the element's `$ShowSummary` and `$ShowImage` are available through `$Up`:
+
+```text
+templates/Clesson/ElementalEssentials/Includes/PageList/List.ss
+templates/Clesson/ElementalEssentials/Includes/PageList/Cards.ss
+templates/Clesson/ElementalEssentials/Includes/PageList/Links.ss
+```
+
+Add project themes through config. The key becomes the CSS modifier `ee--page-list-<key>`; the template name is the key in UpperCamelCase. Translate the label with the key `Clesson\ElementalEssentials\Constants\ListTheme.<KEY>` (e.g. `LINK_GRID`):
+
+```yaml
+Clesson\ElementalEssentials\Elements\PageListElement:
+  extra_themes:
+    link-grid: 'Link grid' # renders Includes/PageList/LinkGrid.ss
+```
+
+Pages have no preview image by default. Name the `has_one` image relations of your page types, checked in order; the "Show preview image" option appears in the CMS only when relations are configured:
+
+```yaml
+Clesson\ElementalEssentials\Elements\PageListElement:
+  image_relations:
+    - ListImage
+    - HeroImage
+```
+
+Cards scale with `--ee-card-min-width`, `--ee-card-border`, `--ee-card-radius` and `--ee-card-background`.
+
 Subclass elements or use normal Silverstripe extensions to customise fields, permissions and templates. Do not bypass content validation when publishing. The shared lifecycle is a trait, not an additional selectable block.
 
 ### Frontend build
@@ -91,7 +129,7 @@ npm ci
 npm run build
 ```
 
-Rollup produces `client/frontend/dist/bundle.js`; Sass produces `client/frontend/dist/bundle.css`. Filenames are stable and referenced with `<% require css(...) %>` and `<% require javascript(...) %>` directly in the three Element templates. Run `composer vendor-expose` in the consuming application after rebuilding if exposed assets are not symlinked.
+Rollup produces `client/frontend/dist/bundle.js`; Sass produces `client/frontend/dist/bundle.css`. Filenames are stable and referenced with `<% require css(...) %>` and `<% require javascript(...) %>` directly in the Element templates. Run `composer vendor-expose` in the consuming application after rebuilding if exposed assets are not symlinked.
 
 Use `npm run build:js` or `npm run build:css` separately. During development, run `npm run watch:js` and `npm run watch:css` in separate terminals.
 

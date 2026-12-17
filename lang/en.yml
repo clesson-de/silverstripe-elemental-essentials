@@ -32,6 +32,18 @@ en:
     TYPE: Video
     EMPTY: 'No video selected'
     MODE_HELP: 'Modal requires a preview image. Decorative video is muted, loops and respects reduced motion.'
+  Clesson\ElementalEssentials\Elements\PageListElement:
+    SINGULARNAME: 'Page list'
+    PLURALNAME: 'Page lists'
+    CLASS_DESCRIPTION: 'Lists the child or sibling pages of the current or a selected page.'
+    TYPE: 'Page list'
+    MAX_ITEMS_RANGE: 'Enter a number between 0 and {max}.'
+    SOURCE_PAGE_HELP: 'Only used when the starting page is "Selected page".'
+    INCLUDE_SOURCE_PAGE_HELP: 'Only for sibling pages. The page the element is placed on is always marked in the list.'
+    PAGE_TYPES_HELP: 'Leave empty to list pages of every type.'
+    MAX_ITEMS_HELP: '0 lists all pages.'
+    SORT_DIRECTION_HELP: 'Ignored for random order.'
+    SHOW_IMAGE_HELP: 'Only for pages with a preview image. Not used by the compact link theme.'
   Clesson\ElementalEssentials\Constants\ElementFields:
     BODY: Text
     MEDIA_TYPE: 'Media type'
@@ -43,6 +55,18 @@ en:
     ALT_TEXT: 'Image alternative text'
     OPEN_IN_MODAL: 'Open original image in a modal'
     VIDEO_MODE: 'Video presentation'
+    LIST_THEME: Presentation
+    PAGE_TYPES: 'Page types'
+    ONLY_IN_MENUS: 'Only pages shown in menus'
+    MAX_ITEMS: 'Maximum number of pages'
+    SORT_FIELD: 'Sort by'
+    SORT_DIRECTION: 'Sort direction'
+    SOURCE_MODE: 'Starting page'
+    SOURCE_PAGE: 'Selected page'
+    PAGE_RELATION: List
+    INCLUDE_SOURCE_PAGE: 'Include the starting page'
+    SHOW_SUMMARY: 'Show summary'
+    SHOW_IMAGE: 'Show preview image'
   Clesson\ElementalEssentials\Constants\MediaType:
     NONE: 'Text only'
     IMAGE: Image
@@ -57,6 +81,25 @@ en:
     CONTROLS: 'Inline with controls'
     DECORATIVE: 'Decorative (muted and looping)'
     MODAL: 'Preview image with video modal'
+  Clesson\ElementalEssentials\Constants\PageSource:
+    CURRENT: 'Current page'
+    SELECTED: 'Selected page'
+  Clesson\ElementalEssentials\Constants\PageRelation:
+    CHILDREN: 'Child pages'
+    SIBLINGS: 'Sibling pages'
+  Clesson\ElementalEssentials\Constants\ListTheme:
+    LIST: List
+    CARDS: Cards
+    LINKS: 'Compact links'
+  Clesson\ElementalEssentials\Constants\PageSort:
+    MENU: 'Site tree order'
+    TITLE: Title
+    CREATED: 'Creation date'
+    EDITED: 'Last changed'
+    RANDOM: Random
+  Clesson\ElementalEssentials\Constants\SortDirection:
+    ASC: Ascending
+    DESC: Descending
   Clesson\ElementalEssentials\Helpers\MediaHelper:
     FORMATS: 'Allowed formats: {formats}. Browser playback also depends on the codec.'
     ALT_HELP: 'Describe meaningful images. Leave empty only for decorative images.'

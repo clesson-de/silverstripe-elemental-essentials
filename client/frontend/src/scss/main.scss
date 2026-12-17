@@ -2,6 +2,10 @@
   --ee-gap: 1.5rem;
   --ee-dialog-background: #fff;
   --ee-dialog-color: #111;
+  --ee-card-min-width: 16rem;
+  --ee-card-border: 1px solid rgb(0 0 0 / 15%);
+  --ee-card-radius: 0.5rem;
+  --ee-card-background: transparent;
 
   img,
   video {
@@ -110,6 +114,101 @@
     display: none;
   }
 
+  &__pages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &--list {
+      display: grid;
+      gap: var(--ee-gap);
+
+      .ee__page {
+        display: flex;
+        gap: var(--ee-gap);
+        align-items: flex-start;
+      }
+
+      .ee__page-image {
+        flex: 0 0 min(30%, 12rem);
+      }
+    }
+
+    &--cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ee-card-min-width)), 1fr));
+      gap: var(--ee-gap);
+    }
+
+    &--links {
+      .ee__page {
+        padding-block: 0.5rem;
+        border-bottom: var(--ee-card-border);
+      }
+
+      .ee__page-summary {
+        display: block;
+        font-size: 0.875em;
+      }
+    }
+  }
+
+  &__page-body {
+    min-width: 0;
+  }
+
+  &__page-title {
+    margin: 0 0 0.5rem;
+  }
+
+  &__page-summary {
+    margin: 0;
+  }
+
+  &__page--current {
+    > a,
+    .ee__page-title a {
+      font-weight: 700;
+      text-decoration: none;
+    }
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: var(--ee-card-border);
+    border-radius: var(--ee-card-radius);
+    background: var(--ee-card-background);
+
+    .ee__page-body {
+      padding: 1rem;
+    }
+
+    &:focus-within {
+      outline: 3px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  &__card-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  // Stretch the title link over the whole card while keeping one link per page.
+  &__card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &__card-link:focus-visible {
+    outline: none;
+  }
+
   [hidden] {
     display: none;
   }
@@ -118,6 +217,14 @@
     &__layout--left,
     &__layout--right {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__pages--list .ee__page {
+      flex-direction: column;
+    }
+
+    &__pages--list .ee__page-image {
+      flex-basis: auto;
     }
   }
 }

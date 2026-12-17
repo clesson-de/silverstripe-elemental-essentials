@@ -1,6 +1,6 @@
 {
     "name": "clesson-de/silverstripe-elemental-essentials",
-    "description": "Essential text, image, video and audio content elements for Silverstripe Elemental",
+    "description": "Essential text, image, video, audio and child page list elements for Silverstripe Elemental",
     "type": "silverstripe-vendormodule",
     "license": "BSD-3-Clause",
     "require": {
@@ -10,11 +10,11 @@
         "silverstripe/asset-admin": "^3",
         "silverstripe/versioned": "^3",
         "silverstripe/htmleditor-tinymce": "^1",
-        "dnadesign/silverstripe-elemental": "^6"
+        "dnadesign/silverstripe-elemental": "^6",
+        "silverstripe/cms": "^6"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11",
-        "silverstripe/cms": "^6"
+        "phpunit/phpunit": "^11"
     },
     "autoload": {
         "psr-4": {
