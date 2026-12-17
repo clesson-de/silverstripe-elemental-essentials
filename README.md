@@ -137,7 +137,14 @@ Use `npm run build:js` or `npm run build:css` separately. During development, ru
 
 ### Tests
 
-From the consuming Silverstripe application's root:
+Standalone in the module directory (in-memory SQLite):
+
+```bash
+composer install
+vendor/bin/phpunit
+```
+
+Or from the consuming Silverstripe application's root:
 
 ```bash
 vendor/bin/phpunit --bootstrap vendor/silverstripe/framework/tests/bootstrap.php silverstripe-elemental-essentials/tests

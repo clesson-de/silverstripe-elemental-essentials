@@ -14,7 +14,8 @@
         "silverstripe/cms": "^6"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11"
+        "phpunit/phpunit": "^11",
+        "silverstripe/sqlite3": "^4"
     },
     "autoload": {
         "psr-4": {
@@ -27,7 +28,9 @@
         }
     },
     "extra": {
-        "expose": ["client/frontend/dist"]
+        "expose": [
+            "client/frontend/dist"
+        ]
     },
     "config": {
         "allow-plugins": {
