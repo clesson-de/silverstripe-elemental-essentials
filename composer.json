@@ -1,8 +1,29 @@
 {
     "name": "clesson-de/silverstripe-elemental-essentials",
-    "description": "Essential text, image, video, audio and child page list elements for Silverstripe Elemental",
+    "description": "Essential content blocks for Silverstripe CMS Elemental: text with media, image, video, audio and page lists.",
     "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "cms",
+        "elemental",
+        "content-blocks",
+        "image",
+        "video",
+        "audio"
+    ],
+    "homepage": "https://github.com/clesson-de/silverstripe-elemental-essentials",
     "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Kai Feldmaier",
+            "email": "kai.feldmaier@clesson.de",
+            "homepage": "https://clesson.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-elemental-essentials/issues",
+        "source": "https://github.com/clesson-de/silverstripe-elemental-essentials"
+    },
     "require": {
         "php": "^8.3",
         "silverstripe/framework": "^6",
